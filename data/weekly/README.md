@@ -28,4 +28,3 @@ Generated from data/raw; do not edit.
 - [2026-W25](2026-W25.md) · from 2026-06-15 · 0 launches, 0 API changes
 - [2026-W24](2026-W24.md) · from 2026-06-08 · 0 launches, 0 API changes
 - [2026-W23](2026-W23.md) · from 2026-06-01 · 0 launches, 0 API changes
-- [2026-W22](2026-W22.md) · from 2026-05-25 · 0 launches, 0 API changes
