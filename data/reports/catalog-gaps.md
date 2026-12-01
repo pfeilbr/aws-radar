@@ -8,7 +8,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `reinvent` | 15 |
+| `reinvent` | 17 |
 | `aws-summit-new-york` | 12 |
 | `resilience` | 12 |
 | `aws-on-windows` | 10 |
@@ -23,18 +23,18 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `enterprise-governance-and-control` | 7 |
 | `case-study` | 7 |
 | `foundation-models` | 7 |
+| `mainframe-and-legacy` | 7 |
 | `high-performance-computing` | 7 |
 | `apn-launches` | 7 |
+| `europe` | 7 |
+| `responsible-ai` | 6 |
 | `infrastructure-automation` | 6 |
-| `mainframe-and-legacy` | 6 |
-| `europe` | 6 |
+| `map` | 6 |
 | `sports` | 6 |
 | `startup` | 5 |
 | `public-sector-partners` | 5 |
-| `responsible-ai` | 5 |
 | `saas` | 5 |
 | `hybrid-cloud-management` | 5 |
-| `map` | 5 |
 | `aws-security-token-service` | 5 |
 | `life-sciences` | 5 |
 | `oil-and-gas` | 4 |
@@ -115,4 +115,9 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `agent-discovery` | 1 |
 | `apiportal` | 1 |
 | `payments` | 1 |
+| `cloudextensions` | 1 |
+| `credentialbroker` | 1 |
+| `appmonetization` | 1 |
+| `credentialbroker-control` | 1 |
+| `appconfigcloudextension` | 1 |
 
