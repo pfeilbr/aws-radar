@@ -289,6 +289,69 @@ def write_catalog_gaps(cat: Catalog, sources: dict) -> int:
     return total
 
 
+EVENT_SOURCES = {"aws-whats-new", "aws-news-blog", "aws-blogs", "botocore-changelog"} | ROADMAP_SOURCES
+_EVENT_MENTION = re.compile(r"re:?\s?invent|pre:?\s?invent", re.I)
+
+
+def load_events() -> list[dict]:
+    path = CONFIG_DIR / "events.yaml"
+    if not path.exists():
+        return []
+    events = yaml.safe_load(path.read_text()).get("events") or []
+    for ev in events:  # YAML reads bare dates as date objects
+        for k in ("start", "end", "window_start", "curated_as_of"):
+            if ev.get(k) is not None:
+                ev[k] = str(ev[k])
+    return events
+
+
+def write_events(digests: list[dict], cat: Catalog, sources: dict, now: datetime) -> list[dict]:
+    """site/data/e/<id>.js per event in config/events.yaml; returns the summaries for index.js.
+
+    Everything published from window_start to the day after `end` (late-evening Vegas posts are
+    already the next day in UTC) from the AWS launch, blog, API and roadmap sources, plus
+    community posts that name the event. The curated summary is passed through; each curated
+    highlight is joined to its item by URL so the page can show the source's own summary.
+    """
+    out_dir = SITE_DIR / "data" / "e"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    by_url = {_url_key(d["u"]): d for d in digests}
+    summaries = []
+    for ev in load_events():
+        last = (datetime.fromisoformat(ev["end"]) + timedelta(days=1)).date().isoformat()
+        items = [d for d in digests if ev["window_start"] <= d["d"][:10] <= last and (
+            d["src"] in EVENT_SOURCES or _EVENT_MENTION.search(f"{d['t']} {d.get('s', '')}"))]
+        themes = []
+        for th in ev.get("themes") or []:
+            rows = []
+            for h in th.get("items") or []:
+                d = by_url.get(_url_key(h["url"]))
+                row = {"t": h["title"], "st": h.get("status", ""), "u": h["url"]}
+                if h.get("note"):
+                    row["note"] = h["note"]
+                if d:
+                    row |= {"d": d["d"], "svc": d["svc"], "id": d["id"], **({"s": d["s"]} if d.get("s") else {})}
+                rows.append(row)
+            themes.append({"name": th["name"], "items": rows})
+        launches = [d for d in items if d["src"] in ("aws-whats-new", "aws-news-blog")]
+        meta = {
+            "id": ev["id"], "name": ev["name"], "location": ev.get("location", ""),
+            "start": ev["start"], "end": ev["end"], "window_start": ev["window_start"],
+            "launches": len(launches),
+            "launches_week": sum(d["d"][:10] >= ev["start"] for d in launches),
+        }
+        payload = meta | {
+            "generated": iso(now), "links": ev.get("links") or [],
+            "curated_as_of": ev.get("curated_as_of"), "summary": ev.get("summary") or [],
+            "themes": themes, "items": items,
+        }
+        (out_dir / f"{ev['id']}.js").write_text(
+            f"RADAR_LOAD({json.dumps('event:' + ev['id'])},"
+            + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ");\n")
+        summaries.append(meta)
+    return summaries
+
+
 def build(now: datetime | None = None) -> dict:
     now = now or utcnow()
     cat = Catalog.load()
@@ -376,6 +439,7 @@ def build(now: datetime | None = None) -> dict:
         "sources": health,
         "site_url": SITE_URL,
         "latest": latest,
+        "events": write_events(digests, cat, sources, now),
         "counts": {"items": len(digests), "unmatched": sum(1 for d in digests if not d["svc"])},
     }
     (data_dir / "index.js").write_text(

@@ -5,7 +5,9 @@
    Routes:  #/                               home (services + latest)
             #/s/<id>?k=launch,api&t=GA&m=1   service page with filters (shareable)
             #/search?q=<text>                full-history search
-            #/sources                        source health */
+            #/sources                        source health
+            #/e/<id>?d=<day>&k=launch&t=GA&v=time   event page (re:Invent): summary + drill-down
+            #/reinvent                       the current (or latest) event */
 (() => {
   "use strict";
 
@@ -179,7 +181,7 @@
 
   function renderHome() {
     document.title = "AWS Radar";
-    app.innerHTML = `<div class="home">
+    app.innerHTML = `${eventBannerHTML()}<div class="home">
       <section class="panel" id="svc-panel"></section>
       <section class="panel" id="latest-panel"></section>
     </div>`;
@@ -326,6 +328,197 @@
     draw();
   }
 
+  // ── events (re:Invent): exec summary + drill-down ─────────────────────────
+  // data/e/<id>.js holds the curated summary (config/events.yaml) and every item in the window.
+  const EVENTS = IDX.events || [];
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  const dayLabel = (iso, opts = { weekday: "short", month: "short", day: "numeric" }) =>
+    new Date(iso + "T12:00:00Z").toLocaleDateString(undefined, { ...opts, timeZone: "UTC" });
+  const evStatus = (ev) => {
+    const t = todayISO();
+    if (t < ev.start) { const n = Math.round((Date.parse(ev.start) - Date.parse(t)) / 864e5); return ["warn", `starts in ${n} day${n > 1 ? "s" : ""}`]; }
+    if (t <= ev.end) { const n = Math.round((Date.parse(t) - Date.parse(ev.start)) / 864e5) + 1, of = Math.round((Date.parse(ev.end) - Date.parse(ev.start)) / 864e5) + 1; return ["live", `live · day ${n} of ${of}`]; }
+    return ["off", `ended ${dayLabel(ev.end, { month: "short", day: "numeric" })}`];
+  };
+  // The event worth a banner: from its pre-event window until three weeks after it ends.
+  const currentEvent = () => EVENTS.filter(e => todayISO() >= e.window_start && todayISO() <= addDays(e.end, 21))
+    .sort((a, b) => b.start.localeCompare(a.start))[0];
+  const loadEvent = (id) => new Promise((resolve) => {
+    const key = "event:" + id;
+    if (cache[key]) return resolve(cache[key]);
+    (waiting[key] ||= []).push(resolve);
+    if (waiting[key].length > 1) return;
+    loadScript(`data/e/${encodeURIComponent(id)}.js`).then(() => { if (!cache[key]) window.RADAR_LOAD(key, null); });
+  });
+  const STATUS_CLS = { "GA": "GA", "preview": "preview", "gated preview": "preview", "available": "shipped", "announced": "" };
+  const statusTag = (st) => st ? `<span class="tag ${STATUS_CLS[st] ?? ""}">${esc(st)}</span>` : "";
+
+  function eventBannerHTML() {
+    const ev = currentEvent();
+    if (!ev) return "";
+    const [cls, label] = evStatus(ev);
+    return `<a class="ev-banner" href="#/e/${esc(ev.id)}">
+      <span class="ev-dot ${cls}"></span><b>${esc(ev.name)}</b><span class="pill ${cls === "live" ? "ok" : cls}">${esc(label)}</span>
+      <span class="ev-banner-n">${ev.launches_week} launches this week · ${ev.launches} since ${esc(dayLabel(ev.window_start, { month: "short", day: "numeric" }))}</span>
+      <span class="ev-banner-go">Executive summary and every announcement →</span></a>`;
+  }
+
+  async function renderEvent(id, params) {
+    const ev = EVENTS.find(e => e.id === id);
+    if (!ev) { app.innerHTML = `<p class="empty">Unknown event “${esc(id)}”. <a href="#/">Back</a></p>`; return; }
+    document.title = `${ev.name} · AWS Radar`;
+    app.innerHTML = `<a class="back" href="#/">← Home</a><p class="empty">Loading ${esc(ev.name)}…</p>`;
+    const E = await loadEvent(id);
+    if (parseHash().path !== `/e/${id}`) return;
+    if (!E) { app.innerHTML = `<a class="back" href="#/">← Home</a><p class="empty">No data for ${esc(ev.name)} yet.</p>`; return; }
+
+    const items = E.items;
+    const isLaunch = (d) => kindOf(d.src) === "launch";
+    const launches = items.filter(isLaunch);
+    const svcSet = new Set(launches.flatMap(d => d.svc));
+    const [cls, label] = evStatus(E);
+    const days = [];
+    for (let x = E.window_start; x <= addDays(E.end, 1); x = addDays(x, 1)) days.push(x);
+    const perDay = Object.fromEntries(days.map(x => [x, 0]));
+    launches.forEach(d => { const k = d.d.slice(0, 10); if (k in perDay) perDay[k]++; });
+    const maxDay = Math.max(1, ...Object.values(perDay));
+    const highlighted = new Set(E.themes.flatMap(t => t.items.map(h => h.id)).filter(Boolean));
+    const nHl = E.themes.reduce((n, t) => n + t.items.length, 0);
+
+    // Highlight drill-down: the source's own summary, its services, and the rest of that service's event launches.
+    const hlHTML = (h) => {
+      const svcs = (h.svc || []).map(s => svcById[s]).filter(Boolean);
+      const related = svcs.length ? launches.filter(d => d.id !== h.id && d.svc[0] === svcs[0].id).slice(0, 6) : [];
+      return `<details class="hl"><summary>
+          <span class="hl-head">${statusTag(h.st)}<span class="hl-t">${esc(h.t)}</span></span>
+          ${h.note ? `<span class="hl-note">${esc(h.note)}</span>` : ""}
+        </summary>
+        <div class="hl-body">
+          ${h.s ? `<p class="hl-src">${esc(h.s)}</p>` : ""}
+          <div class="row">
+            <a href="${safeUrl(h.u)}" target="_blank" rel="noopener">Announcement ↗</a>
+            ${h.d ? `<span>${esc(dayLabel(h.d.slice(0, 10)))}</span>` : ""}
+            ${svcs.map(s => `<a class="svc-link" href="#/s/${esc(s.id)}">${icon(s, "mini-ico")}${esc(s.short)}</a>`).join("")}
+          </div>
+          ${related.length ? `<div class="hl-rel"><div class="hl-rel-h">More ${esc(svcs[0].short)} launches in the window</div>
+            <ul class="feed">${related.map(d => itemHTML(d, { showSvc: false })).join("")}</ul></div>` : ""}
+        </div></details>`;
+    };
+
+    const stat = (n, l) => `<div class="stat"><b>${n.toLocaleString()}</b><span>${esc(l)}</span></div>`;
+    app.innerHTML = `<a class="back" href="#/">← Home</a>
+      <div class="ev-hero">
+        <div class="ev-title"><h1>${esc(E.name)}</h1>
+          <div class="sub"><span class="pill ${cls === "live" ? "ok" : cls}">${esc(label)}</span>
+            ${esc(E.location)} · ${esc(dayLabel(E.start, { month: "short", day: "numeric" }))}–${esc(dayLabel(E.end, { month: "short", day: "numeric", year: "numeric" }))}
+            · counting launches from ${esc(dayLabel(E.window_start, { month: "short", day: "numeric" }))} (pre:Invent)
+            ${E.links.map(l => ` · <a href="${safeUrl(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div></div>
+        <div class="stats ev-stats">
+          ${stat(launches.length, "launches")}${stat(launches.filter(d => d.d.slice(0, 10) >= E.start).length, "event week")}
+          ${stat(launches.filter(d => d.tags.includes("GA")).length, "GA")}${stat(launches.filter(d => d.tags.includes("preview")).length, "preview")}
+          ${stat(svcSet.size, "services")}${stat(items.filter(d => kindOf(d.src) === "api").length, "API changes")}
+        </div>
+      </div>
+      <div class="ev-days" aria-label="Launches per day; pick a day to filter">${days.map(x => `<button class="ev-day ${x >= E.start && x <= E.end ? "conf" : ""}" data-day="${x}" title="${esc(dayLabel(x))}: ${perDay[x]} launches">
+          <span class="ev-bar" style="height:${Math.round(perDay[x] / maxDay * 56) + 2}px"></span>
+          <span class="ev-n">${perDay[x] || ""}</span><span class="ev-dl">${esc(dayLabel(x, { day: "numeric" }))}</span></button>`).join("")}</div>
+
+      <section class="panel ev-sum">
+        <div class="panel-head"><h2>Executive summary</h2><span class="meta" style="margin:0">curated from the keynote recaps · as of ${esc(dayLabel(E.curated_as_of, { month: "short", day: "numeric" }))} · ${nHl} headline launches</span>
+          <span class="spacer"></span><button class="chip" id="hl-all">Expand all</button></div>
+        <ul class="ev-bullets">${E.summary.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        <div class="ev-themes">${E.themes.map(t => `<div class="ev-theme"><h3>${esc(t.name)} <span class="n">${t.items.length}</span></h3>${t.items.map(hlHTML).join("")}</div>`).join("")}</div>
+      </section>
+      <section class="panel" id="ev-since"></section>
+      <section class="panel" id="ev-all"></section>`;
+
+    app.querySelector("#hl-all").onclick = (e) => {
+      const open = e.target.textContent === "Expand all";
+      app.querySelectorAll(".ev-sum details").forEach(d => { d.open = open; });
+      e.target.textContent = open ? "Collapse all" : "Expand all";
+    };
+
+    // Launches the curated summary does not cover yet (published on or after its date).
+    const since = launches.filter(d => d.d.slice(0, 10) >= E.curated_as_of && !highlighted.has(d.id));
+    const sinceEl = document.getElementById("ev-since");
+    sinceEl.innerHTML = `<div class="panel-head"><h2>New since the summary</h2><span class="meta" style="margin:0">${since.length} launches from ${esc(dayLabel(E.curated_as_of, { month: "short", day: "numeric" }))} on · updates every 6 hours</span></div>`;
+    if (since.length) { const box = document.createElement("div"); sinceEl.appendChild(box); renderFeed(box, since, { showSvc: true, pageSize: 40 }); }
+    else sinceEl.insertAdjacentHTML("beforeend", '<p class="empty" style="padding:12px 16px">Nothing yet. New launches land here as they are collected.</p>');
+
+    // Everything in the window: filter by phase/day, source kind and tag; group by category → service → items.
+    const st = {
+      day: params.get("d") || "all", kinds: setFrom(params.get("k") || "launch"), tags: setFrom(params.get("t")),
+      view: params.get("v") === "time" ? "time" : "cat",
+    };
+    const allEl = document.getElementById("ev-all");
+    app.querySelector(".ev-days").onclick = (e) => {
+      const b = e.target.closest("[data-day]");
+      if (!b) return;
+      st.day = st.day === b.dataset.day ? "all" : b.dataset.day;
+      drawAll();
+      allEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const inDay = (d) => st.day === "all" || (st.day === "pre" ? d.d.slice(0, 10) < E.start : st.day === "week" ? d.d.slice(0, 10) >= E.start : d.d.slice(0, 10) === st.day);
+    const catOf = (d) => svcById[d.svc[0]]?.cat || "_other";
+    const catName = (k) => IDX.categories[k]?.name || "Not mapped to a service";
+
+    function drawAll() {
+      const p = new URLSearchParams();
+      if (st.day !== "all") p.set("d", st.day);
+      p.set("k", setTo(st.kinds) || "all");
+      if (setTo(st.tags)) p.set("t", setTo(st.tags));
+      if (st.view === "time") p.set("v", "time");
+      setQuery(`/e/${id}`, p);
+      app.querySelectorAll(".ev-day").forEach(b => b.classList.toggle("on", b.dataset.day === st.day));
+      const byDay = items.filter(inDay);
+      const kc = {}, tc = {};
+      byDay.forEach(d => { const k = kindOf(d.src); kc[k] = (kc[k] || 0) + 1; });
+      const byKind = byDay.filter(d => st.kinds.has("all") || st.kinds.has(kindOf(d.src)));
+      byKind.forEach(d => d.tags.forEach(t => { tc[t] = (tc[t] || 0) + 1; }));
+      const list = byKind.filter(d => st.tags.has("all") || d.tags.some(t => st.tags.has(t)));
+      const dayCount = (fn) => items.filter(d => isLaunch(d) && fn(d.d.slice(0, 10))).length;
+      const dayOpts = [["all", "Whole window"], ["pre", "pre:Invent"], ["week", "Event week"],
+        ...days.filter(x => x >= E.start).map(x => [x, dayLabel(x)])];
+      const dayCounts = { all: launches.length, pre: dayCount(x => x < E.start), week: dayCount(x => x >= E.start) };
+      days.forEach(x => { dayCounts[x] = perDay[x]; });
+
+      allEl.innerHTML = `<div class="panel-head"><h2>Every announcement</h2><span class="meta" style="margin:0">${list.length} of ${items.length} items</span>
+        <span class="spacer"></span>
+        <div class="seg"><button data-v="cat" class="${st.view === "cat" ? "on" : ""}">By category</button><button data-v="time" class="${st.view === "time" ? "on" : ""}">Timeline</button></div></div>`;
+      allEl.appendChild(chipRow(dayOpts, new Set([st.day]), (k) => { st.day = k; drawAll(); }, dayCounts));
+      allEl.appendChild(chipRow([["all", "All sources"], ...KINDS.filter(([k]) => kc[k])], st.kinds, (k) => { toggleIn(st.kinds, k); drawAll(); }, kc));
+      const tagOpts = TAGS.filter(t => tc[t]).map(t => [t, t]);
+      if (tagOpts.length) allEl.appendChild(chipRow([["all", "All tags"], ...tagOpts], st.tags, (k) => { toggleIn(st.tags, k); drawAll(); }, tc));
+      allEl.querySelectorAll(".seg button").forEach(b => b.onclick = () => { st.view = b.dataset.v; drawAll(); });
+      const box = document.createElement("div");
+      allEl.appendChild(box);
+      if (st.view === "time" || !list.length) { renderFeed(box, list, { showSvc: true, pageSize: 100 }); return; }
+
+      const cats = {};
+      list.forEach(d => { const c = catOf(d), s = d.svc[0] || "_none"; ((cats[c] ||= {})[s] ||= []).push(d); });
+      const size = (o) => Object.values(o).reduce((n, a) => n + a.length, 0);
+      const order = Object.keys(cats).sort((a, b) => (a === "_other") - (b === "_other") || size(cats[b]) - size(cats[a]));
+      box.innerHTML = `<div class="ev-cats">${order.map(c => {
+        const svcs = Object.entries(cats[c]).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+        const ci = IDX.categories[c]?.icon;
+        return `<details class="ev-cat"><summary>${ci ? `<img src="${esc(ci)}" alt="">` : '<span class="noicon">?</span>'}
+            <span class="ev-cat-name">${esc(catName(c))}</span><span class="n">${size(cats[c])}</span>
+            <span class="ev-cat-top">${svcs.slice(0, 4).map(([s, a]) => `${esc(svcById[s]?.short || "other")} ${a.length}`).join(" · ")}</span></summary>
+          ${svcs.map(([s, a]) => {
+            const sv = svcById[s];
+            const g = a.filter(d => d.tags.includes("GA")).length, pv = a.filter(d => d.tags.includes("preview")).length;
+            return `<details class="ev-svc"><summary>${sv ? icon(sv, "mini-ico") : ""}<span class="ev-svc-name">${esc(sv?.name || "Other")}</span><span class="n">${a.length}</span>
+                ${g ? `<span class="tag GA">GA ${g}</span>` : ""}${pv ? `<span class="tag preview">preview ${pv}</span>` : ""}
+                ${sv ? `<a class="ev-svc-page" href="#/s/${esc(sv.id)}">service page →</a>` : ""}</summary>
+              <ul class="feed">${a.map(d => itemHTML(d, { showSvc: false })).join("")}</ul></details>`;
+          }).join("")}</details>`;
+      }).join("")}</div>`;
+      if (order.length <= 2 || st.day !== "all") box.querySelectorAll(".ev-cat").forEach(d => { d.open = true; });
+    }
+    drawAll();
+  }
+
   // ── full-history search ───────────────────────────────────────────────────
   async function renderSearch(params) {
     const q = (params.get("q") || "").trim();
@@ -434,7 +627,8 @@
     try { localStorage.setItem("radar-theme", root.dataset.theme); } catch (e) {}
   };
   const failing = Object.values(IDX.sources).filter(s => s.enabled && s.error).length;
-  document.getElementById("meta").innerHTML =
+  const evNow = currentEvent();
+  document.getElementById("meta").innerHTML = (evNow ? `<a class="ev-link" href="#/e/${esc(evNow.id)}">${esc(evNow.name.replace(/^AWS /, ""))}</a> · ` : "") +
     `${IDX.counts.items.toLocaleString()} items · updated ${ago(IDX.generated)} · <a href="#/sources">${failing ? `<span class="pill bad">${failing} source${failing > 1 ? "s" : ""} failing</span>` : "sources"}</a>`;
 
   // ── router ────────────────────────────────────────────────────────────────
@@ -444,10 +638,12 @@
     if (path !== lastPath) window.scrollTo(0, 0);
     lastPath = path;
     if (path !== "/search") qInput.value = "";
-    const m = path.match(/^\/s\/([\w-]+)$/);
+    const m = path.match(/^\/s\/([\w-]+)$/), ev = path.match(/^\/e\/([\w-]+)$/);
     if (m) renderService(m[1], params);
     else if (path === "/search" && params.get("q")) renderSearch(params);
     else if (path === "/sources") renderSources();
+    else if (ev) renderEvent(ev[1], params);
+    else if (path === "/reinvent" && EVENTS.length) { location.replace(`#/e/${(currentEvent() || EVENTS[EVENTS.length - 1]).id}`); }
     else renderHome();
   };
   window.addEventListener("hashchange", route);

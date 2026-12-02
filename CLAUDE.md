@@ -72,6 +72,10 @@ The audience is Brian, an AWS expert who knows every service. Write accordingly.
   `esc()`. `site/index.html` has a Content-Security-Policy; if you edit its inline script,
   update the `sha256-` hash (`tests/test_site.py` fails until you do). No inline `on*=`
   handlers.
+- Event pages (`#/e/<id>`, `#/reinvent`) come from `config/events.yaml`. The item list is
+  automatic (everything published in the window). `summary` and `themes` are hand-curated
+  text in config, not pipeline output: refresh them from the keynote recap posts on the AWS
+  News Blog and bump `curated_as_of`; launches after that date show under "New since the summary".
 - Writes that must not be half-done (state files) go to a temp file and `os.replace`.
   Raw JSONL is only ever appended to.
 - `Catalog.match_text` skips a regex when its literal prefix is absent from the text. Keyword

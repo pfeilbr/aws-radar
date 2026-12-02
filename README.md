@@ -29,6 +29,10 @@ just the change, the date, the source link and a tag such as `GA`, `preview`, `r
 - **Search** across the full history (`/` to focus, Enter to search).
 - **Atom feeds** for every service (`feeds/s/<id>.xml`), plus `feeds/launches.xml` and
   `feeds/all.xml`.
+- **Event pages** for re:Invent and the like ([`#/reinvent`](https://pfeilbr.github.io/aws-radar/#/reinvent)):
+  a curated executive summary with headline launches you can expand (source summary, service,
+  related launches), launches per day, and every announcement in the window drilled down by
+  category → service → item. Configured in [`config/events.yaml`](config/events.yaml).
 - **Weekly digests** in [`data/weekly/`](data/weekly/): launches by service, API changes,
   roadmap items shipped, most-discussed stories.
 - **Per-service Markdown** in [`data/services/`](data/services/), readable right on GitHub.
@@ -83,6 +87,7 @@ and [`docs/sources.md`](docs/sources.md).
 aws-radar/
 ├── config/
 │   ├── sources.yaml            every source: type, URL, cadence, auth, notes
+│   ├── events.yaml             event pages (re:Invent): dates, links, curated summary
 │   ├── service_overrides.yaml  hand-curated ids, aliases, keywords (edit this)
 │   ├── services.yaml           service catalog (generated from the icon package + overrides)
 │   └── vocab/                  What's New slugs, botocore service names, AWS regions
