@@ -35,10 +35,10 @@ events:
     curated_as_of: 2026-12-02
     summary:
       - "Agents are the whole story: a new Amazon open-weight model (Ergo), a rules engine that bounds what agents may do (Greenlight), IAM identities for agents, and per-agent cost and quality tooling across Bedrock, AgentCore and CloudWatch Omni."
-      - "Bedrock opens up: Ergo at $1/$3 per M tokens, Claude Managed Agents, OpenAI Daybreak (GPT-6 Cyber, Sol, Luna), plus Bedrock Gateway with smart routing and budgets per user and group."
-      - "Security goes autonomous: AWS Continuum adds supply chain, threats and agent discovery (AWS, Azure, Google Cloud); AWS Assurance is GA for continuous audit evidence; WAF gets an AI Security rule group for MCP and A2A."
-      - "Silicon: P7-Rubin GA and P7-VeraRubin UltraServers, a wave of Graviton5 families (C9gn, X9g/X9gd, X9gdz, I9g/I9ge), Trainium3SR for inference, Nitro v7; Trainium4 UltraServers due H2 2027."
-      - "Developers: a rebuilt AWS Amplify (hosting, Postgres and auth, code to URL in under a minute, $0 Basic plan) and Kiro Crew for Teams. Data: DuckDB inside Athena and Redshift, EBS Adaptive Volumes billed on used bytes, multi-AZ EBS."
+      - "Bedrock opens up: Ergo at $1/$3 per M tokens, Claude Managed Agents, OpenAI Daybreak (GPT-6 Cyber, Sol, Luna), Bedrock Gateway with smart routing and per-user budgets; AI Factories now serve Claude and OpenAI models through Bedrock APIs in customers' own data centers."
+      - "Data for agents (Wednesday): Aurora PostgreSQL branching, data groups (1,000+ tenants per cluster, per-tenant KMS key) and continuous replication to S3 Tables as Iceberg; Aurora MySQL cluster groups. Athena on DuckDB (up to 2x faster than engine v3, up to 50% cheaper; DuckDB Scales for multi-node), DuckDB next in EMR and Redshift. AWS Context GA, context graphs free."
+      - "Security and ops go autonomous: AWS Continuum adds supply chain, threats and agent discovery (AWS, Azure, Google Cloud); AWS Assurance GA; WAF AI Security rules for MCP and A2A. AWS Ops Agent (ex-DevOps Agent) adds a networking specialist (preview), GA code change risk analysis, directed mitigation plans and cross-team constellations."
+      - "Silicon and developers: P7-Rubin GA and P7-VeraRubin UltraServers, Graviton5 families (C9gn, X9g/X9gd, X9gdz, I9g/I9ge), Trainium3SR, Nitro v7, Trainium4 due H2 2027; a rebuilt AWS Amplify ($0 Basic plan), Kiro Crew for Teams, EBS Adaptive Volumes billed on used bytes."
     themes:
 
       - name: Agents and models
@@ -78,6 +78,11 @@ events:
           - title: AWS Context
             status: GA
             url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/
+            note: "Context graphs free to create and store over Aurora, RDS, DynamoDB, Athena, Redshift and S3 Tables; agents inherit the caller's IAM permissions. Preview: ontologies, Snowflake and Databricks catalogs, lineage discovery. Context for code due early 2027."
+          - title: AWS AI Factories run Claude and OpenAI models on premises
+            status: available
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/
+            note: "Inference in the customer's own data center through Bedrock APIs, for sovereignty and regulated workloads."
           - title: AI cost governance in Billing and Cost Management
             status: GA
             url: https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/
@@ -121,6 +126,33 @@ events:
           - title: AWS Private CA service-affiliated operating mode
             status: GA
             url: https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/
+
+      - name: Operations (AWS Ops Agent)
+        items:
+          - title: AWS Ops Agent for networking
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/
+            note: "Automated reasoning over network config across accounts and Regions: connectivity troubleshooting, missing or misconfigured firewalls, resiliency and monitoring gaps."
+          - title: Ops Agent code change risk analysis
+            status: GA
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/
+            note: "Checks a change against learned dependencies and topology before deploy; on demand, via webhook, or on every pull request."
+          - title: Ops Agent directed mitigation plans
+            status: available
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-directed-mitigation-plans/
+            note: "You define allowed actions and approve each one; the agent checks safety before running and verifies the fix after."
+          - title: Ops Agent constellations for cross-team incidents
+            status: available
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/
+            note: "Pulls other teams' Agent Spaces into an investigation; each team keeps its own skills, memories and permissions."
+          - title: Ops Agent for FinOps across an AWS Organization
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/
+            note: "One agent from the management or delegated admin account; read-only cost, CUR line items, CloudWatch and CloudTrail across member accounts."
+          - title: Ops Agent with Well-Architected optimization
+            status: available
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/well-architected-optimization/
+            note: "Prioritized cost, security, resilience and performance recommendations with SSM runbooks; reviews CloudFormation, Terraform and CDK files."
 
       - name: Compute and silicon
         items:
@@ -173,6 +205,23 @@ events:
           - title: Amazon Athena powered by DuckDB
             status: preview
             url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb
+            note: "Up to 2x faster than Athena engine v3, up to 50% lower cost on large datasets; DuckDB SQL runs unchanged. DuckDB Scales (preview) spreads one query across servers, open source in 2027. DuckDB coming to EMR and Redshift."
+          - title: Database branching for Aurora PostgreSQL
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/
+            note: "Isolated copy of production per developer, agent or pull request; inherits security settings, access controls and dynamic data masking."
+          - title: Data groups for Aurora PostgreSQL
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/
+            note: "1,000+ data groups per cluster, each with its own KMS key, independent restore, and a move to another cluster in seconds."
+          - title: Database cluster groups for Aurora MySQL
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/
+            note: "Partition across clusters, operate them as one (upgrades, consistent point-in-time backups), move tables online. Aurora PostgreSQL coming soon."
+          - title: Aurora PostgreSQL integration with S3 Tables
+            status: preview
+            url: https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/
+            note: "Continuous managed replication to Iceberg within minutes, handles schema changes, tables registered in the Glue Data Catalog."
           - title: Redshift extension for DuckDB; Redshift Serverless express setup
             status: available
             url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/
