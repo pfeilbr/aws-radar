@@ -1,10 +1,10 @@
 {
   "http": {
     "https://raw.githubusercontent.com/boto/botocore/develop/CHANGELOG.rst": {
-      "etag": "\"5befe61f5e8967cd48bfcbc62d27d95360c740659b987f021611db835e2e5a2e\""
+      "etag": "\"e556732019c98efde0c47d2f9699c76ffb6ad5f08cdfdee09d3f6d24e5609cf2\""
     }
   },
-  "last_run": "2026-12-02T02:40:36Z",
-  "last_success": "2026-12-02T02:40:36Z",
-  "last_version": "1.44.17"
+  "last_run": "2026-12-03T07:29:29Z",
+  "last_success": "2026-12-03T07:29:29Z",
+  "last_version": "1.44.18"
 }

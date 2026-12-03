@@ -8,7 +8,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `reinvent` | 20 |
+| `reinvent` | 22 |
 | `aws-summit-new-york` | 12 |
 | `resilience` | 12 |
 | `aws-on-windows` | 10 |
