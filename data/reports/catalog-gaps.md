@@ -123,4 +123,5 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `amplifygen3` | 1 |
 | `context` | 1 |
 | `assurance` | 1 |
+| `partnercentral-analytics` | 1 |
 

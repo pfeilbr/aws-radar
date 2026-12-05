@@ -1,9 +1,9 @@
 {
   "http": {
     "https://dev.to/feed/aws-builders": {
-      "etag": "W/\"e884a1b0e7451d6384bcc4be2a20017d\""
+      "etag": "W/\"0fa83f6025ddbc0bb309276861ad2a30\""
     }
   },
-  "last_run": "2026-12-04T07:58:02Z",
-  "last_success": "2026-12-04T07:58:02Z"
+  "last_run": "2026-12-05T07:52:10Z",
+  "last_success": "2026-12-05T07:52:10Z"
 }
