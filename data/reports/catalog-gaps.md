@@ -108,6 +108,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
+| `assurance` | 2 |
 | `opensearchmemory` | 1 |
 | `connectscheduling` | 1 |
 | `abuse-signal` | 1 |
@@ -122,6 +123,5 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `appconfigcloudextension` | 1 |
 | `amplifygen3` | 1 |
 | `context` | 1 |
-| `assurance` | 1 |
 | `partnercentral-analytics` | 1 |
 
