@@ -8,7 +8,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `reinvent` | 22 |
+| `reinvent` | 23 |
 | `aws-summit-new-york` | 12 |
 | `resilience` | 12 |
 | `aws-on-windows` | 10 |
@@ -101,7 +101,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `aws-security-token-service` | 2 |
+| `aws-security-token-service` | 3 |
 | `new-service` | 1 |
 
 ## botocore service names
@@ -124,4 +124,5 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `amplifygen3` | 1 |
 | `context` | 1 |
 | `partnercentral-analytics` | 1 |
+| `startups` | 1 |
 
