@@ -11,8 +11,8 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `reinvent` | 24 |
 | `aws-summit-new-york` | 12 |
 | `resilience` | 12 |
+| `customer-enablement` | 11 |
 | `aws-on-windows` | 10 |
-| `customer-enablement` | 10 |
 | `contact-center` | 10 |
 | `marketing-and-advertising` | 9 |
 | `configuration-compliance-and-auditing` | 9 |
@@ -20,13 +20,13 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `case-study` | 8 |
 | `centralized-operations-management` | 8 |
 | `mainframe-and-legacy` | 8 |
+| `high-performance-computing` | 8 |
 | `apn-launches` | 8 |
 | `mainframe-migration` | 8 |
 | `energy` | 7 |
 | `enterprise-governance-and-control` | 7 |
 | `responsible-ai` | 7 |
 | `foundation-models` | 7 |
-| `high-performance-computing` | 7 |
 | `europe` | 7 |
 | `infrastructure-automation` | 6 |
 | `map` | 6 |
