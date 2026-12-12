@@ -1,9 +1,9 @@
 {
   "http": {
     "https://github.com/aws/aws-cdk/releases.atom": {
-      "etag": "W/\"bf4e4059b198bd8eeee14c4d4c8bc600\""
+      "etag": "W/\"0012a40433318a708cddf326f298873e\""
     }
   },
-  "last_run": "2026-12-10T22:51:00Z",
-  "last_success": "2026-12-10T22:51:00Z"
+  "last_run": "2026-12-12T09:39:07Z",
+  "last_success": "2026-12-12T09:39:07Z"
 }

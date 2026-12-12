@@ -8,7 +8,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `reinvent` | 24 |
+| `reinvent` | 25 |
 | `aws-summit-new-york` | 12 |
 | `resilience` | 12 |
 | `customer-enablement` | 11 |
@@ -17,13 +17,13 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `marketing-and-advertising` | 9 |
 | `configuration-compliance-and-auditing` | 9 |
 | `self-serve-migration` | 8 |
+| `energy` | 8 |
 | `case-study` | 8 |
 | `centralized-operations-management` | 8 |
 | `mainframe-and-legacy` | 8 |
 | `high-performance-computing` | 8 |
 | `apn-launches` | 8 |
 | `mainframe-migration` | 8 |
-| `energy` | 7 |
 | `enterprise-governance-and-control` | 7 |
 | `responsible-ai` | 7 |
 | `foundation-models` | 7 |
@@ -48,6 +48,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `python` | 3 |
 | `edge` | 3 |
 | `amazon-managed-apache-cassandra-service` | 3 |
+| `aws-tools-for-powershell` | 3 |
 | `powershell` | 3 |
 | `healthcare-public-sector` | 3 |
 | `java` | 3 |
@@ -62,7 +63,6 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `lambdaedge` | 2 |
 | `cpg` | 2 |
 | `state-or-local-government` | 2 |
-| `aws-tools-for-powershell` | 2 |
 | `higher-education` | 2 |
 | `innovation-and-reinvention` | 2 |
 | `solutions` | 2 |
@@ -96,6 +96,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `rust` | 1 |
 | `publishers` | 1 |
 | `aws-spain` | 1 |
+| `research` | 1 |
 
 ## What's New product slugs
 
