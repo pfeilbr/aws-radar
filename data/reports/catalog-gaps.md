@@ -97,6 +97,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `publishers` | 1 |
 | `aws-spain` | 1 |
 | `research` | 1 |
+| `asia-pacific` | 1 |
 
 ## What's New product slugs
 
