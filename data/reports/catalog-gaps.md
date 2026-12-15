@@ -28,10 +28,10 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `responsible-ai` | 7 |
 | `foundation-models` | 7 |
 | `europe` | 7 |
+| `life-sciences` | 7 |
 | `infrastructure-automation` | 6 |
 | `map` | 6 |
 | `sports` | 6 |
-| `life-sciences` | 6 |
 | `startup` | 5 |
 | `public-sector-partners` | 5 |
 | `saas` | 5 |
