@@ -127,4 +127,6 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `context` | 1 |
 | `partnercentral-analytics` | 1 |
 | `startups` | 1 |
+| `coda` | 1 |
+| `coda-access` | 1 |
 

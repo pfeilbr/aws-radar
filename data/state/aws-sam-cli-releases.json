@@ -1,9 +1,9 @@
 {
   "http": {
     "https://github.com/aws/aws-sam-cli/releases.atom": {
-      "etag": "W/\"8c631a48f0d9a223ce3cbc1f1a5ab8c1\""
+      "etag": "W/\"5f78b6eced9a6fae427b51286f8dd524\""
     }
   },
-  "last_run": "2026-12-15T13:58:47Z",
-  "last_success": "2026-12-15T13:58:47Z"
+  "last_run": "2026-12-16T21:06:48Z",
+  "last_success": "2026-12-16T21:06:48Z"
 }
