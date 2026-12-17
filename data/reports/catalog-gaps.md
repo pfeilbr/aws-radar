@@ -9,26 +9,26 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | tag | items |
 | --- | ---: |
 | `reinvent` | 25 |
+| `resilience` | 13 |
 | `aws-summit-new-york` | 12 |
-| `resilience` | 12 |
 | `customer-enablement` | 11 |
 | `aws-on-windows` | 10 |
 | `contact-center` | 10 |
 | `energy` | 9 |
+| `case-study` | 9 |
+| `responsible-ai` | 9 |
 | `marketing-and-advertising` | 9 |
 | `configuration-compliance-and-auditing` | 9 |
 | `self-serve-migration` | 8 |
 | `enterprise-governance-and-control` | 8 |
-| `case-study` | 8 |
-| `responsible-ai` | 8 |
 | `centralized-operations-management` | 8 |
 | `mainframe-and-legacy` | 8 |
 | `high-performance-computing` | 8 |
 | `apn-launches` | 8 |
 | `mainframe-migration` | 8 |
+| `life-sciences` | 8 |
 | `foundation-models` | 7 |
 | `europe` | 7 |
-| `life-sciences` | 7 |
 | `infrastructure-automation` | 6 |
 | `map` | 6 |
 | `sports` | 6 |
@@ -51,6 +51,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `aws-tools-for-powershell` | 3 |
 | `powershell` | 3 |
 | `healthcare-public-sector` | 3 |
+| `higher-education` | 3 |
 | `java` | 3 |
 | `americas` | 3 |
 | `amazon-quantum-solutions-lab` | 2 |
@@ -63,12 +64,12 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `lambdaedge` | 2 |
 | `cpg` | 2 |
 | `state-or-local-government` | 2 |
-| `higher-education` | 2 |
 | `innovation-and-reinvention` | 2 |
 | `solutions` | 2 |
 | `aws-community-heroes` | 2 |
 | `babelfish-for-aurora-postgresql` | 2 |
 | `travel-and-hospitality` | 2 |
+| `asia-pacific` | 2 |
 | `agriculture` | 1 |
 | `hi-tech` | 1 |
 | `price-reduction` | 1 |
@@ -97,14 +98,15 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `publishers` | 1 |
 | `aws-spain` | 1 |
 | `research` | 1 |
-| `asia-pacific` | 1 |
+| `edtechs` | 1 |
+| `k12` | 1 |
 
 ## What's New product slugs
 
 | tag | items |
 | --- | ---: |
 | `aws-security-token-service` | 3 |
-| `new-service` | 1 |
+| `new-service` | 2 |
 
 ## botocore service names
 
