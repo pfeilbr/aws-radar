@@ -8,7 +8,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 
 | tag | items |
 | --- | ---: |
-| `reinvent` | 25 |
+| `reinvent` | 27 |
 | `resilience` | 13 |
 | `aws-summit-new-york` | 12 |
 | `customer-enablement` | 11 |
@@ -28,9 +28,9 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `mainframe-migration` | 8 |
 | `life-sciences` | 8 |
 | `foundation-models` | 7 |
+| `map` | 7 |
 | `europe` | 7 |
 | `infrastructure-automation` | 6 |
-| `map` | 6 |
 | `sports` | 6 |
 | `startup` | 5 |
 | `public-sector-partners` | 5 |
@@ -113,6 +113,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | tag | items |
 | --- | ---: |
 | `assurance` | 2 |
+| `coda` | 2 |
 | `opensearchmemory` | 1 |
 | `connectscheduling` | 1 |
 | `abuse-signal` | 1 |
@@ -129,6 +130,5 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `context` | 1 |
 | `partnercentral-analytics` | 1 |
 | `startups` | 1 |
-| `coda` | 1 |
 | `coda-access` | 1 |
 
