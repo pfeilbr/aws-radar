@@ -12,11 +12,11 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `resilience` | 13 |
 | `aws-summit-new-york` | 12 |
 | `customer-enablement` | 11 |
+| `responsible-ai` | 10 |
 | `aws-on-windows` | 10 |
 | `contact-center` | 10 |
 | `energy` | 9 |
 | `case-study` | 9 |
-| `responsible-ai` | 9 |
 | `marketing-and-advertising` | 9 |
 | `configuration-compliance-and-auditing` | 9 |
 | `self-serve-migration` | 8 |
@@ -70,6 +70,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `babelfish-for-aurora-postgresql` | 2 |
 | `travel-and-hospitality` | 2 |
 | `asia-pacific` | 2 |
+| `k12` | 2 |
 | `agriculture` | 1 |
 | `hi-tech` | 1 |
 | `price-reduction` | 1 |
@@ -99,7 +100,6 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `aws-spain` | 1 |
 | `research` | 1 |
 | `edtechs` | 1 |
-| `k12` | 1 |
 
 ## What's New product slugs
 
