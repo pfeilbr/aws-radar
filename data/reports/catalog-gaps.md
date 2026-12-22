@@ -100,6 +100,8 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `aws-spain` | 1 |
 | `research` | 1 |
 | `edtechs` | 1 |
+| `php` | 1 |
+| `aws-php-development` | 1 |
 
 ## What's New product slugs
 
