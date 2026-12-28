@@ -21,13 +21,13 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `configuration-compliance-and-auditing` | 9 |
 | `self-serve-migration` | 8 |
 | `enterprise-governance-and-control` | 8 |
+| `foundation-models` | 8 |
 | `centralized-operations-management` | 8 |
 | `mainframe-and-legacy` | 8 |
 | `high-performance-computing` | 8 |
 | `apn-launches` | 8 |
 | `mainframe-migration` | 8 |
 | `life-sciences` | 8 |
-| `foundation-models` | 7 |
 | `map` | 7 |
 | `europe` | 7 |
 | `infrastructure-automation` | 6 |

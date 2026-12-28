@@ -2,6 +2,7 @@
 
 Generated from data/raw; do not edit.
 
+- [2026-W53](2026-W53.md) · from 2026-12-28 · 2 launches, 0 API changes
 - [2026-W52](2026-W52.md) · from 2026-12-21 · 37 launches, 23 API changes
 - [2026-W51](2026-W51.md) · from 2026-12-14 · 98 launches, 68 API changes
 - [2026-W50](2026-W50.md) · from 2026-12-07 · 56 launches, 53 API changes
