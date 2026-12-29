@@ -30,9 +30,9 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `life-sciences` | 8 |
 | `map` | 7 |
 | `europe` | 7 |
+| `startup` | 6 |
 | `infrastructure-automation` | 6 |
 | `sports` | 6 |
-| `startup` | 5 |
 | `public-sector-partners` | 5 |
 | `saas` | 5 |
 | `hybrid-cloud-management` | 5 |
@@ -44,6 +44,7 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `aws-net-development` | 4 |
 | `semiconductor-and-electronics` | 4 |
 | `developer` | 4 |
+| `americas` | 4 |
 | `aws-for-startups` | 3 |
 | `python` | 3 |
 | `edge` | 3 |
@@ -53,7 +54,6 @@ then `uv run scripts/build_catalog.py`. Generated; do not edit.
 | `healthcare-public-sector` | 3 |
 | `higher-education` | 3 |
 | `java` | 3 |
-| `americas` | 3 |
 | `amazon-quantum-solutions-lab` | 2 |
 | `satellite` | 2 |
 | `aerospace-and-satellite` | 2 |
