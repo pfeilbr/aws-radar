@@ -1,9 +1,9 @@
 {
   "http": {
     "https://github.com/awslabs/mcp/releases.atom": {
-      "etag": "W/\"c8b85eb4b12265f5ab16b27e2eb9ef31\""
+      "etag": "W/\"8d4fe44362d503560f344cfe8c7a31f9\""
     }
   },
-  "last_run": "2026-12-29T07:13:25Z",
-  "last_success": "2026-12-29T07:13:25Z"
+  "last_run": "2026-12-30T19:36:25Z",
+  "last_success": "2026-12-30T19:36:25Z"
 }
