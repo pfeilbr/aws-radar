@@ -1,10 +1,10 @@
 {
   "http": {
     "https://status.aws.amazon.com/rss/all.rss": {
-      "etag": "\"42b20aa6cb6d7a50157978b39ce9038f\"",
-      "last_modified": "Tue, 29 Dec 2026 19:59:15 GMT"
+      "etag": "\"005757643bdbd409570ae58d556ee3f4\"",
+      "last_modified": "Wed, 30 Dec 2026 06:34:16 GMT"
     }
   },
-  "last_run": "2026-12-29T19:59:59Z",
-  "last_success": "2026-12-29T19:59:59Z"
+  "last_run": "2026-12-30T06:34:51Z",
+  "last_success": "2026-12-30T06:34:51Z"
 }
