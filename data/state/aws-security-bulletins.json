@@ -1,9 +1,9 @@
 {
   "http": {
     "https://aws.amazon.com/security/security-bulletins/rss/feed/": {
-      "last_modified": "Fri, 01 Jan 2027 19:25:06 GMT"
+      "last_modified": "Sat, 02 Jan 2027 06:25:05 GMT"
     }
   },
-  "last_run": "2027-01-01T19:54:31Z",
-  "last_success": "2027-01-01T19:54:31Z"
+  "last_run": "2027-01-02T06:26:47Z",
+  "last_success": "2027-01-02T06:26:47Z"
 }
